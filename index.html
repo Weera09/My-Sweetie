@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff0f3">
+  <meta name="description" content="มีอะไรพิเศษอยากบอกเธอ">
+  <title>มีอะไรอยากบอก 💌</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js?v=custom-music-player" defer></script>
+  <script src="script.js?v=custom-music-player" defer></script>
+</head>
+<body>
+  <div class="heart-field" aria-hidden="true"></div>
+  <main class="stage">
+    <article class="card" aria-label="เซอร์ไพรส์พิเศษ">
+      <div class="tape" aria-hidden="true"></div>
+      <section class="screen is-active" id="screen-loading" data-screen="loading" aria-label="กำลังเตรียมเซอร์ไพรส์">
+        <div class="illustration" data-illustration="loading"><img alt=""><span class="emoji-fallback" aria-hidden="true">🎁</span></div>
+        <p class="eyebrow" data-text="loadingEyebrow">เซอร์ไพรส์กำลังมา</p>
+        <h1 data-text="loadingTitle">แป๊บนึงนะ</h1>
+        <p class="supporting" data-text="loadingMessage">กำลังแอบเตรียมของให้อยู่</p>
+        <div class="progress-track" role="progressbar" aria-label="กำลังเตรียมเซอร์ไพรส์" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="progress-fill"></span></div>
+        <p class="progress-label"><span class="progress-number">0</span>%</p>
+        <button class="text-button skip-loading" type="button" data-text="skipLoading">แตะเพื่อข้าม</button>
+      </section>
+
+      <section class="screen" id="screen-intro" data-screen="intro" aria-label="เกริ่นนำ" hidden>
+        <div class="illustration" data-illustration="intro"><img alt=""><span class="emoji-fallback" aria-hidden="true">💌</span></div>
+        <p class="eyebrow" data-text="introEyebrow">ถึง <span data-name></span></p>
+        <h1 data-text="introTitle">ขอถามอะไรหน่อยได้ไหม</h1>
+        <p class="supporting" data-text="introMessage">มีเรื่องเล็ก ๆ ที่เก็บไว้ในใจ อยากบอกเธอมานานแล้ว</p>
+        <button class="pill-button" type="button" data-action="continue" data-text="continue">ไปต่อ</button>
+      </section>
+
+      <section class="screen" id="screen-scan" data-screen="scan" aria-label="สแกนนิ้ว" hidden>
+        <div class="illustration" data-illustration="scan"><img alt=""><span class="emoji-fallback" aria-hidden="true">🫶</span></div>
+        <p class="eyebrow" data-text="scanEyebrow">ด่านลับสุดท้าย</p>
+        <h1 data-text="scanTitle">ยืนยันตัวตนหน่อยนะ</h1>
+        <p class="supporting" data-text="scanMessage">กดค้างที่หัวใจ 2 วินาที</p>
+        <button class="fingerprint" type="button" aria-label="กดค้างเพื่อสแกนนิ้ว">
+          <span class="fingerprint-glyph" aria-hidden="true">☝</span>
+          <span class="scan-status" aria-live="polite">กดค้างเลย</span>
+        </button>
+      </section>
+
+      <section class="screen question-screen" id="screen-question" data-screen="question" aria-label="คำถามสำคัญ" hidden>
+        <div class="illustration" data-illustration="question"><img alt=""><span class="emoji-fallback" aria-hidden="true">💗</span></div>
+        <p class="eyebrow" data-text="questionEyebrow">มีคำถามสำคัญ</p>
+        <h1 data-text="questionTitle">เป็นแฟนกันนะ?</h1>
+        <p class="promise-note" data-text="questionPromise">เค้าสัญญาว่าจะดูแลเธอให้ดีที่สุดเลยนะ🥺💞</p>
+        <div class="answer-row">
+          <button class="pill-button yes-button" type="button" data-action="yes" data-text="yes">เป็น 💕</button>
+          <button class="pill-button no-button" type="button" data-action="no" data-text="no">ไม่เป็น</button>
+        </div>
+        <p class="plea" aria-live="polite"></p>
+      </section>
+
+      <section class="screen" id="screen-joy" data-screen="joy" aria-label="ข่าวดี" hidden>
+        <div class="confetti" aria-hidden="true"></div>
+        <div class="illustration" data-illustration="joy"><img alt=""><span class="emoji-fallback" aria-hidden="true">🥰</span></div>
+        <p class="eyebrow" data-text="joyEyebrow">คำตอบที่รอคอย</p>
+        <h1 data-text="joyTitle">เย้ เป็นแฟนกันแล้ว!</h1>
+        <p class="supporting" data-text="joyMessage">วันนี้เป็นวันที่เรามีความสุขที่สุดเลย</p>
+        <button class="pill-button" type="button" data-action="continue" data-text="continue">ไปต่อ</button>
+      </section>
+
+      <section class="screen letter-screen" id="screen-letter" data-screen="letter" aria-label="จดหมายถึงเธอ" hidden>
+        <div class="letter-paper">
+          <h1 data-text="letterTitle">ถึงเธอ</h1>
+          <p class="typed-letter" aria-live="polite"></p>
+          <span class="typing-caret" aria-hidden="true">|</span>
+        </div>
+        <button class="pill-button letter-next" type="button" data-action="continue" data-text="continue" hidden>ไปต่อ</button>
+      </section>
+
+      <section class="screen finale-screen" id="screen-finale" data-screen="finale" aria-label="ข้อความส่งท้าย" hidden>
+        <div class="illustration" data-illustration="finale"><img alt=""><span class="emoji-fallback" aria-hidden="true">🎆</span></div>
+        <p class="eyebrow" data-text="finaleEyebrow">สัญญากันแล้วนะ</p>
+        <h1 data-text="finaleTitle">ต่อจากนี้เราเป็นแฟนกันแล้วนะ💗</h1>
+        <p class="love-note" data-text="finaleLove">รักนะ</p>
+        <div class="music-player" aria-label="เครื่องเล่นเพลง">
+          <div class="player-track">
+            <span class="cover-wrap"><img class="player-cover" alt="ปกเพลง"><span class="cover-fallback" aria-hidden="true">🎵</span></span>
+            <div class="track-details">
+              <strong class="track-title"></strong>
+              <span class="track-artist"></span>
+            </div>
+          </div>
+          <audio class="song-audio" preload="metadata" playsinline></audio>
+          <input class="seek-bar" type="range" min="0" max="0" value="0" step="0.1" aria-label="ตำแหน่งเพลง" disabled>
+          <div class="time-row" aria-live="off">
+            <span class="elapsed-time">0:00</span>
+            <span class="remaining-time">-0:00</span>
+          </div>
+          <div class="player-controls">
+            <button class="skip-button" type="button" data-seek="-10" aria-label="ย้อน 10 วินาที" disabled>↶<small>10</small></button>
+            <button class="play-button" type="button" aria-label="เล่นเพลง" aria-pressed="false">▶</button>
+            <button class="skip-button" type="button" data-seek="10" aria-label="ข้าม 10 วินาที" disabled>↷<small>10</small></button>
+          </div>
+          <p class="player-hint" aria-live="polite"></p>
+        </div>
+        <button class="pill-button" type="button" data-action="read-again" data-text="readAgain">อ่านอีกครั้ง</button>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
